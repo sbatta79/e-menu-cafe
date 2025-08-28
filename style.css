@@ -1,0 +1,136 @@
+/* Modern African-inspired UI */
+/* Palette: deep earth, terracotta, gold, lush green */
+:root{
+  --earth:#2d241a;
+  --terracotta:#d35400;
+  --gold:#e0a100;
+  --leaf:#1e9d25;
+  --cream:#f8f6f2;
+  --ink:#111827;
+}
+
+*{ box-sizing:border-box; }
+html,body{ height:100%; }
+body{
+  margin:0;
+  font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color:var(--ink);
+  background: url('https://i.imgur.com/wN2gqfx.png') repeat;
+  background-size: 280px;
+}
+
+/* Top bar */
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  padding:12px 16px;
+  background:linear-gradient(90deg, rgba(255,255,255,.95), rgba(255,255,255,.85));
+  border-bottom:3px solid var(--terracotta);
+  position:sticky; top:0; z-index:10;
+}
+.brand{ display:flex; align-items:center; gap:10px; }
+.logo-dot{ width:18px; height:18px; border-radius:50%;
+  background: radial-gradient(circle at 30% 30%, var(--gold), var(--terracotta)); box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.topbar h1{ margin:0; font-size:clamp(1.1rem, 2vw, 1.6rem); color:var(--earth); }
+
+.controls{ display:flex; flex-wrap:wrap; gap:10px; align-items:end; }
+.control-group{ display:flex; flex-direction:column; gap:4px; }
+.control-group input, .control-group select, .ghost, .primary{
+  border:1px solid #e5e7eb; border-radius:10px; padding:8px 10px; font-weight:600;
+}
+.ghost{ background:#fff; cursor:pointer; text-decoration:none; color:inherit; display:inline-block; }
+.primary{ background:var(--leaf); color:#fff; cursor:pointer; border:none; }
+
+/* Category nav */
+.nav{ display:flex; gap:8px; flex-wrap:wrap; padding:10px 16px; justify-content:center; }
+.category-btn,.subcategory-btn{
+  background:var(--terracotta); color:#fff; border:none; padding:10px 16px; border-radius:10px;
+  font-weight:700; cursor:pointer; box-shadow:0 1px 2px rgba(0,0,0,.15);
+}
+.subnav{ display:flex; gap:8px; margin-left:10px; }
+.hidden{ display:none !important; }
+
+/* Layout */
+.container{
+  display:grid; grid-template-columns: 1fr 380px; gap:20px; padding:20px; align-items:start;
+}
+
+/* Menu cards */
+.menu{ display:grid; grid-template-columns: repeat(auto-fill, minmax(220px,1fr)); gap:16px; }
+.menu-item{
+  background:rgba(255,255,255,.95); border-radius:16px; box-shadow:0 6px 14px rgba(0,0,0,.12);
+  padding:12px; transition:.2s; cursor:pointer; border:2px solid transparent;
+}
+.menu-item:hover{ transform: translateY(-3px); box-shadow:0 10px 20px rgba(0,0,0,.18); border-color:rgba(224,161,0,.35); }
+.menu-item img{ width:100%; height:150px; object-fit:cover; border-radius:12px; display:block; }
+.menu-item .row{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:8px; }
+.menu-item h2{ margin:0; font-size:1rem; display:flex; align-items:center; gap:8px; }
+.price{ color:var(--terracotta); font-weight:800; }
+.veg-indicator{ width:12px; height:12px; border-radius:50%; border:2px solid rgba(0,0,0,.08); }
+.veg{ background:var(--leaf); }
+.non-veg{ background:#7b3f00; }
+
+/* Order summary */
+.order-summary{
+  position:sticky; top:120px;
+  background:#fff; border-radius:16px; box-shadow:0 8px 20px rgba(0,0,0,.12);
+  padding:14px; max-height: calc(100vh - 140px); overflow:auto; border:1px solid #eee;
+}
+.order-header{ display:flex; justify-content:flex-end; }
+.toggle-btn{ background:#6b7280; color:#fff; border:none; padding:8px 12px; border-radius:10px; cursor:pointer; font-weight:700; }
+
+.order-summary h2{ margin:8px 0 10px; }
+#order-table{ width:100%; border-collapse:collapse; font-size:.95rem; }
+#order-table th,#order-table td{ border:1px solid #eee; padding:8px; text-align:center; }
+#order-table thead th{ background:#fafafa; position:sticky; top:0; z-index:1; }
+
+.qty-controls{ display:flex; align-items:center; justify-content:center; gap:6px; }
+.qty-btn{ border:none; background:#f3f4f6; padding:4px 8px; border-radius:8px; cursor:pointer; font-weight:800; }
+.remove-btn{ border:none; background:#fee2e2; color:#b91c1c; padding:6px 8px; border-radius:8px; cursor:pointer; font-weight:700; }
+
+.totals-row{ display:flex; justify-content:flex-end; margin-top:8px; }
+#grand-total{ margin:0; }
+
+.order-actions{ display:grid; gap:8px; margin-top:10px; }
+.confirm-btn,.cancel-btn{ border:none; border-radius:12px; padding:12px 14px; font-weight:800; cursor:pointer; }
+.confirm-btn{ background:var(--leaf); color:#fff; }
+.cancel-btn{ background:#dc2626; color:#fff; }
+
+/* Floating show button */
+.show-summary-btn{
+  position:fixed; right:16px; bottom:16px; background:var(--earth); color:#fff;
+  border:none; padding:12px 16px; border-radius:999px; font-weight:800; box-shadow:0 8px 20px rgba(0,0,0,.25);
+  cursor:pointer; z-index:20;
+}
+
+/* Modal */
+.modal{ position:fixed; inset:0; background:rgba(0,0,0,.5); display:flex; align-items:center; justify-content:center; z-index:30; }
+.modal.hidden{ display:none !important; }
+.modal-content{ background:#fff; border-radius:16px; padding:12px; width:min(520px, 92vw); box-shadow:0 20px 40px rgba(0,0,0,.25); }
+.modal-header{ display:flex; align-items:center; justify-content:space-between; padding:6px 8px; }
+.modal-header h3{ margin:4px 0; }
+.icon-btn{ border:none; background:#f3f4f6; border-radius:10px; font-size:1.4rem; padding:2px 10px; cursor:pointer; }
+.modal-body{ padding:10px; }
+.qr-controls{ display:flex; gap:8px; flex-wrap:wrap; }
+.qr-controls input{ flex:1; border:1px solid #ddd; border-radius:10px; padding:8px; }
+.qr-container{ margin-top:12px; display:flex; align-items:center; justify-content:center; min-height:270px; border:1px dashed #ddd; border-radius:12px; background:#fafafa; }
+.tip{ font-size:.9rem; color:#555; }
+
+/* Login */
+.login-card{
+  max-width:420px; margin:12vh auto; background:#fff; border-radius:16px; padding:20px;
+  box-shadow:0 12px 30px rgba(0,0,0,.15); border:1px solid #eee;
+}
+.login-card .brand{ justify-content:center; margin-bottom:8px; }
+.form-row{ display:flex; flex-direction:column; gap:6px; margin:8px 0; }
+.form-row input{ border:1px solid #ddd; border-radius:10px; padding:10px; }
+
+/* Dashboard */
+.dash-container{ padding:16px; }
+.filters{ display:flex; gap:10px; flex-wrap:wrap; align-items:end; margin-bottom:10px; }
+#ordersTable{ width:100%; border-collapse:collapse; }
+#ordersTable th,#ordersTable td{ border:1px solid #eee; padding:8px; }
+#ordersTable thead th{ background:#fafafa; }

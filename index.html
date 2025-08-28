@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Menu | Bar & Cafe</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="require-auth">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <h1>Bar & Cafe E‑Menu</h1>
+    </div>
+
+    <div class="controls">
+      <div class="control-group">
+        <label for="tableSelect">Table</label>
+        <select id="tableSelect"></select>
+      </div>
+
+      <div class="control-group">
+        <label for="attendantName">Attendant</label>
+        <input id="attendantName" type="text" placeholder="Attendant name" />
+      </div>
+
+      <div class="control-group">
+        <label for="customerName">Customer</label>
+        <input id="customerName" type="text" placeholder="Customer name" />
+      </div>
+
+      <div class="control-group">
+        <label for="customerPhone">Mobile</label>
+        <input id="customerPhone" type="tel" placeholder="+265..." />
+      </div>
+
+      <div class="control-group">
+        <label for="currencySelect">Currency</label>
+        <select id="currencySelect">
+          <option value="USD">USD</option>
+          <option value="MWK">MWK</option>
+          <option value="ZAR">ZAR</option>
+        </select>
+      </div>
+
+      <div class="control-group" id="rateGroup" style="display:none;">
+        <label for="customRate">Rate</label>
+        <input id="customRate" type="number" step="0.01" min="0.01" value="1700" />
+      </div>
+
+      <div class="control-group">
+        <button id="qrBtn" class="ghost">QR Code</button>
+      </div>
+
+      <div class="control-group">
+        <a class="ghost" href="dashboard.html">Orders Dashboard</a>
+      </div>
+
+      <div class="control-group">
+        <button id="logoutBtn" class="ghost">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="nav">
+    <button class="category-btn" data-cat="cafe">Cafe</button>
+    <button class="category-btn" data-cat="drinks">Drinks</button>
+    <button class="category-btn" data-cat="food">Food</button>
+    <div id="food-subcategories" class="subnav hidden">
+      <button class="subcategory-btn" data-sub="snacks">Snacks</button>
+      <button class="subcategory-btn" data-sub="main">Main Meal</button>
+    </div>
+  </nav>
+
+  <main class="container">
+    <!-- Left: Menu Items -->
+    <section class="menu" id="menu-items"></section>
+
+    <!-- Right: Order Summary -->
+    <aside id="order-panel" class="order-summary">
+      <div class="order-header">
+        <button id="hide-summary-btn" class="toggle-btn" aria-controls="order-panel">Hide Summary</button>
+      </div>
+      <h2>Order Summary - <span id="summaryTableName">Table 1</span></h2>
+      <table id="order-table" aria-live="polite">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Price</th>
+            <th>Total</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+      <div class="totals-row">
+        <h3 id="grand-total">Grand Total: $0.00</h3>
+      </div>
+      <div class="order-actions">
+        <button class="confirm-btn" id="confirm-btn">Confirm The Order</button>
+        <button class="cancel-btn" id="cancel-btn">Cancel Order</button>
+      </div>
+    </aside>
+
+    <!-- Floating show button (visible when the panel is hidden) -->
+    <button id="show-summary-btn" class="show-summary-btn hidden" aria-controls="order-panel">Show Summary</button>
+  </main>
+
+  <!-- QR Modal -->
+  <div id="qrModal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>Scan to open menu</h3>
+        <button id="closeQr" class="icon-btn">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>Set your menu URL (e.g., http://localhost/e-menu-pro/index.html or http://YOUR_LAN_IP/e-menu-pro/index.html), then generate QR.</p>
+        <div class="qr-controls">
+          <input id="qrUrl" type="text" value="http://localhost/e-menu-pro/index.html" />
+          <button id="generateQr" class="primary">Generate</button>
+          <a id="downloadQr" class="ghost" download="menu-qr.png">Download PNG</a>
+        </div>
+        <div id="qrContainer" class="qr-container"></div>
+        <p class="tip">Tip: To allow phones on the same Wi‑Fi to open, use your computer’s LAN IP instead of <code>localhost</code>.</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

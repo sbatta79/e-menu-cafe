@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orders Dashboard | E-Menu</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+</head>
+<body class="require-auth">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo-dot"></div>
+      <h1>Orders Dashboard</h1>
+    </div>
+    <div class="controls">
+      <a class="ghost" href="index.html">Back to Menu</a>
+      <button id="logoutBtn" class="ghost">Logout</button>
+    </div>
+  </header>
+
+  <main class="dash-container">
+    <div class="filters">
+      <div class="control-group">
+        <label for="dateFrom">From</label>
+        <input id="dateFrom" type="date">
+      </div>
+      <div class="control-group">
+        <label for="dateTo">To</label>
+        <input id="dateTo" type="date">
+      </div>
+      <div class="control-group">
+        <label for="attendantFilter">Attendant</label>
+        <input id="attendantFilter" type="text" placeholder="(optional)">
+      </div>
+      <div class="control-group">
+        <button id="refreshBtn" class="primary">Refresh</button>
+      </div>
+      <div class="control-group">
+        <button id="exportBtn" class="ghost">Export CSV</button>
+      </div>
+    </div>
+
+    <table id="ordersTable">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Created</th>
+          <th>Table</th>
+          <th>Attendant</th>
+          <th>Customer</th>
+          <th>Currency</th>
+          <th>Rate</th>
+          <th>Grand Total (USD)</th>
+          <th>Items</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </main>
+
+  <script>
+    async function requireAuth(){
+      const r = await fetch('api/session.php');
+      const d = await r.json();
+      if(!d.authenticated){ window.location.href = 'login.html'; }
+      return d;
+    }
+    function toCSV(rows){
+      return rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+    }
+    function download(name, content){
+      const blob = new Blob([content], {type:'text/csv'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = name;
+      a.click();
+      URL.revokeObjectURL(a.href);
+    }
+    async function refresh(){
+      const params = new URLSearchParams();
+      const df = document.getElementById('dateFrom').value;
+      const dt = document.getElementById('dateTo').value;
+      const af = document.getElementById('attendantFilter').value.trim();
+      if(df) params.append('from', df);
+      if(dt) params.append('to', dt);
+      if(af) params.append('attendant', af);
+      const r = await fetch('api/list_orders.php?' + params.toString());
+      const data = await r.json();
+      const tb = document.querySelector('#ordersTable tbody');
+      tb.innerHTML = '';
+      data.orders.forEach(o=>{
+        const tr = document.createElement('tr');
+        const items = o.items.map(it => `${it.qty}× ${it.item_name}`).join(' | ');
+        tr.innerHTML = `
+          <td>${o.id}</td>
+          <td>${o.created_at}</td>
+          <td>${o.table_name}</td>
+          <td>${o.attendant_name}</td>
+          <td>${o.customer_name} (${o.customer_phone})</td>
+          <td>${o.currency}</td>
+          <td>${o.rate}</td>
+          <td>${o.grand_total_usd}</td>
+          <td>${items}</td>`;
+        tb.appendChild(tr);
+      });
+
+      // export
+      document.getElementById('exportBtn').onclick = ()=>{
+        const rows = [['ID','Created','Table','Attendant','Customer','Currency','Rate','GrandTotalUSD','Items']];
+        data.orders.forEach(o=>{
+          const items = o.items.map(it => f"{it['qty']}× {it['item_name']}").join(' | ');
+          rows.push([o.id,o.created_at,o.table_name,o.attendant_name,`${o.customer_name} (${o.customer_phone})`,o.currency,o.rate,o.grand_total_usd,items]);
+        });
+        download('orders.csv', toCSV(rows));
+      };
+    }
+    document.getElementById('refreshBtn').addEventListener('click', refresh);
+    document.getElementById('logoutBtn').addEventListener('click', async ()=>{
+      await fetch('api/logout.php'); window.location.href = 'login.html';
+    });
+    (async ()=>{ await requireAuth(); await refresh(); })();
+  </script>
+</body>
+</html>
