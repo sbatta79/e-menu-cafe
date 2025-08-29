@@ -265,7 +265,7 @@ async function confirmOrder(){
   if(!t.customerName || !t.customerPhone){ alert("Please enter customer name and mobile."); return; }
 
   try{
-    const baseUrl = "api/";
+    const baseUrl = "e-menu-cafe/api/";
     const { customer_id } = await upsertCustomer(baseUrl, t.customerName, t.customerPhone);
     const grand = t.order.reduce((s,l)=> s + l.price*l.qty, 0);
     const payload = {
